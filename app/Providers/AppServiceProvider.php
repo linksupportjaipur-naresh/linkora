@@ -15,7 +15,8 @@ class AppServiceProvider extends ServiceProvider
         // website and artisan (storage:link, asset versioning), so nothing has to be copied twice.
         $publicPath = config('app.public_path');
         if ($publicPath && is_dir($publicPath)) {
-            $this->app->instance('path.public', rtrim($publicPath, '/\\'));
+            // usePublicPath() updates both public_path() and the 'path.public' binding (Laravel 10+)
+            $this->app->usePublicPath(rtrim($publicPath, '/\\'));
         }
     }
 

@@ -61,6 +61,7 @@ class LoginCode extends Model
 
     public function secondsUntilResend(): int
     {
-        return max(0, self::RESEND_SECONDS - $this->created_at->diffInSeconds(now()));
+        // Carbon 3 returns a float here; keep whole seconds
+        return max(0, self::RESEND_SECONDS - (int) $this->created_at->diffInSeconds(now(), true));
     }
 }

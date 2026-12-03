@@ -6,7 +6,7 @@ It assumes Ubuntu 22.04/24.04 with Nginx, PHP-FPM and MySQL. Shared hosting
 
 ## 1. Server requirements
 
-- PHP **7.4+** (8.1+ recommended; see "Upgrade note") with extensions:
+- PHP **8.3+** (8.4 recommended; Laravel 13) with extensions:
   `bcmath ctype curl fileinfo gd json mbstring openssl pdo_mysql tokenizer xml zip`
 - MySQL 5.7+ / MariaDB 10.3+
 - Composer 2, Git, `mysqldump` (for backups)
@@ -140,6 +140,6 @@ Note: Vercel and GitHub Pages cannot run this app (no PHP/MySQL).
 
 ## Upgrade note
 
-The project runs on Laravel 8 and supports PHP 7.4. Both are past their
-official security-support dates; plan an upgrade to a current Laravel and PHP
-8.2+ after launch.
+The project runs on Laravel 13 and needs PHP 8.3 or newer (it was upgraded
+from Laravel 8, keeping the classic app/Http/Kernel.php structure). On shared
+hosting, pick PHP 8.3 or 8.4 in the control panel before uploading.
