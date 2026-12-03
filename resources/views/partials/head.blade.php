@@ -13,7 +13,12 @@
 <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}?v=5.3.3">
+{{-- Fonts and icons load without blocking the first paint (text shows in a fallback font, then swaps). --}}
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}?v=6.5.2">
+<noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}?v=6.5.2">
+</noscript>
 <link rel="stylesheet" href="{{ asset('assets/css/linkora.css') }}?v={{ filemtime(public_path('assets/css/linkora.css')) }}">

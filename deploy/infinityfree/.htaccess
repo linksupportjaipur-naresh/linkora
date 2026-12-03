@@ -1,0 +1,29 @@
+# Linkora on InfinityFree (and other hosts where the whole app must live inside htdocs).
+#
+# The host only lets PHP read files inside htdocs, so the app sits there and EVERY request is
+# sent into public/ — the same folder a normal server would use as its web root. Nothing outside
+# public/ (.env, app code, vendor, storage, logs, backups) can be opened from a browser.
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Already inside public/: let public/.htaccess handle it (Laravel's normal rules)
+    RewriteRule ^public/ - [L]
+
+    # Everything else: serve it from public/ (missing files fall through to public/index.php)
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Safety net in case rewriting is ever switched off: refuse secrets and source files outright.
+<FilesMatch "(^\.|\.(env|log|sql|gz|zip|lock|md|sh|yml|yaml|xml|dist|bak|example)$|^(artisan|composer\.json|package\.json|server\.php|webpack\.mix\.js)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

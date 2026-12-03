@@ -3,7 +3,8 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     @include('partials.head')
-    <meta name="robots" content="noindex">
+    {{-- No "noindex" here: every panel page needs a signed-in user, so search engines only ever get a redirect
+         to the login page and can never index these. (The admin sign-in page itself stays noindex — layouts/auth.) --}}
     <link rel="stylesheet" href="{{ asset('assets/css/panel.css') }}?v={{ filemtime(public_path('assets/css/panel.css')) }}">
     <link rel="stylesheet" href="{{ asset('assets/css/dashboard-modules.css') }}?v={{ filemtime(public_path('assets/css/dashboard-modules.css')) }}">
     @stack('styles')
@@ -96,14 +97,17 @@
             lkToast(msg, 'error');
         };
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script>
-        if (window.Chart) {
-            Chart.defaults.font.family = '"Instrument Sans", system-ui, sans-serif';
-            Chart.defaults.color = '#6B6384';
-            Chart.defaults.borderColor = '#EDE7FF';
-        }
-    </script>
+    {{-- Chart.js (~200 KB) only on pages that draw charts: they set @section('uses_charts', '1'). --}}
+    @hasSection('uses_charts')
+        <script src="{{ asset('assets/vendor/chart-4.4.1.umd.min.js') }}"></script>
+        <script>
+            if (window.Chart) {
+                Chart.defaults.font.family = '"Instrument Sans", system-ui, sans-serif';
+                Chart.defaults.color = '#6B6384';
+                Chart.defaults.borderColor = '#EDE7FF';
+            }
+        </script>
+    @endif
     @stack('scripts')
 </body>
 </html>

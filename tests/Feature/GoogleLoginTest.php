@@ -77,4 +77,18 @@ class GoogleLoginTest extends TestCase
             ->assertRedirect(route('login'))
             ->assertSessionHas('error');
     }
+
+    public function test_public_link_does_not_bounce_visitors_to_localhost(): void
+    {
+        config(['services.google.client_id' => 'id', 'services.google.client_secret' => 'secret',
+            'services.google.redirect' => 'http://localhost:8000/auth/google/callback']);
+
+        // Visitor on a public address (e.g. a tunnel link): explain instead of sending them to localhost
+        $this->get('https://demo.trycloudflare.com/auth/google')
+            ->assertRedirect('https://demo.trycloudflare.com/login')
+            ->assertSessionHas('error');
+
+        // Same computer, other local name (127.0.0.1): still hops to the callback host so the session matches
+        $this->get('http://127.0.0.1:8000/auth/google')->assertRedirect('http://localhost:8000/auth/google');
+    }
 }

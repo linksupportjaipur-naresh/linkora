@@ -82,7 +82,7 @@
 
         <div class="col-xl-5">
             <div class="p-card mb-3">
-                <h3 class="section-title">Plan</h3>
+                <h2 class="section-title">Plan</h2>
                 @php($current = $subscriptions->first(fn ($s) => $s->isCurrent()))
                 <p class="section-sub">Currently on <strong>{{ $current ? $current->plan->name : 'Free' }}</strong>{{ $current && $current->ends_at ? ' until ' . $current->ends_at->format('d M Y') : '' }}.</p>
                 <form method="POST" action="{{ route('admin.users.plan', $user) }}" class="row g-2" novalidate>
@@ -117,7 +117,7 @@
             </div>
 
             <div class="p-card mb-3">
-                <h3 class="section-title mb-3">Subscriptions</h3>
+                <h2 class="section-title mb-3">Subscriptions</h2>
                 @forelse ($subscriptions as $s)
                     <div class="d-flex justify-content-between align-items-center py-2 small {{ $loop->last ? '' : 'border-bottom' }}" style="border-color:var(--lk-line)!important">
                         <div><strong>{{ $s->plan->name }}</strong> · {{ $s->billing_cycle }}<div class="text-muted">{{ $s->starts_at->format('d M Y') }} → {{ $s->ends_at ? $s->ends_at->format('d M Y') : 'no end' }}</div></div>
@@ -129,7 +129,7 @@
             </div>
 
             <div class="p-card">
-                <h3 class="section-title mb-3">Payments</h3>
+                <h2 class="section-title mb-3">Payments</h2>
                 @forelse ($payments as $pay)
                     <div class="d-flex justify-content-between align-items-center py-2 small {{ $loop->last ? '' : 'border-bottom' }}" style="border-color:var(--lk-line)!important">
                         <div><strong>₹{{ number_format($pay->amount) }}</strong> · {{ \App\Models\Payment::METHODS[$pay->method] ?? $pay->method }}<div class="text-muted">{{ optional($pay->paid_at ?? $pay->created_at)->format('d M Y') }} {{ $pay->reference ? '· ' . $pay->reference : '' }}</div></div>

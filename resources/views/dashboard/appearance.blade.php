@@ -15,7 +15,7 @@
 @endphp
 
 @push('styles')
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ collect($fonts)->map(fn ($f) => 'family=' . $f[2])->implode('&') }}&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?{{ collect($fonts)->map(fn ($f) => 'family=' . $f[2])->implode('&') }}&display=swap">
 <link rel="stylesheet" href="{{ asset('assets/css/profile-page.css') }}?v={{ filemtime(public_path('assets/css/profile-page.css')) }}">
 @endpush
 
@@ -29,7 +29,7 @@
                 @endif
 
                 <div class="p-card mb-3">
-                    <h3 class="section-title">Themes</h3>
+                    <h2 class="section-title">Themes</h2>
                     <p class="section-sub">Pick a ready-made look. You can fine-tune it below.</p>
                     <div class="theme-grid-pick" role="radiogroup" aria-label="Theme">
                         @foreach ($themes as $key => $t)
@@ -51,7 +51,7 @@
                 <div class="p-card mb-3">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <h3 class="section-title">Colours</h3>
+                            <h2 class="section-title">Colours</h2>
                             <p class="section-sub">Change the background, text and button colours.</p>
                         </div>
                         <button type="button" class="btn btn-sm btn-ghost" id="reset-colors"><i class="fa-solid fa-rotate-left me-1"></i>Reset</button>
@@ -73,7 +73,7 @@
                 </div>
 
                 <div class="p-card">
-                    <h3 class="section-title">Font</h3>
+                    <h2 class="section-title">Font</h2>
                     <p class="section-sub mb-2">{{ count($fonts) }} fonts. The Hindi group also supports Devanagari (हिन्दी).</p>
                     {{-- Shows the first two groups; the rest scroll inside the box (height set by JS below) --}}
                     <div class="font-picker-wrap mb-4">
@@ -100,7 +100,7 @@
                     </button>
                     </div>
 
-                    <h3 class="section-title">Button style</h3>
+                    <h2 class="section-title">Button style</h2>
                     <div class="choice-row mt-3" role="radiogroup" aria-label="Button style">
                         @foreach (config('linkora_design.button_styles') as $key => $label)
                             <div class="opt">

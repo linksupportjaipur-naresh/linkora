@@ -25,7 +25,7 @@
                 <div class="lp-avatar" aria-hidden="true" data-lp-avatar>{{ $profile->initials() }}</div>
             @endif
             @if ($verified)
-                <span class="lp-verified" title="Verified" aria-label="Verified"><i class="fa-solid fa-check"></i></span>
+                <span class="lp-verified" title="Verified" role="img" aria-label="Verified"><i class="fa-solid fa-check"></i></span>
             @endif
         </div>
 
@@ -113,7 +113,7 @@
 
         <div class="lp-foot">
             <div class="lp-thanks"><span></span><i class="fa-solid fa-heart"></i>Thanks for visiting!<span></span></div>
-            <a class="lp-badge" href="{{ route('home') }}" target="_blank" rel="noopener"><img src="{{ asset('assets/img/logo-icon.png') }}" alt="">Made with {{ config('app.name') }}</a>
+            <a class="lp-badge" href="{{ route('home') }}" target="_blank" rel="noopener"><img src="{{ asset('assets/img/logo-icon.webp') }}?v=2" alt="">Made with {{ config('app.name') }}</a>
         </div>
     </div>
 </div>

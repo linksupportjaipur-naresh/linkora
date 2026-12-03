@@ -30,7 +30,7 @@
         </div>
         <div class="col-lg-6">
             <div class="p-card">
-                <h3 class="section-title">Customise</h3>
+                <h2 class="section-title">Customise</h2>
                 <p class="section-sub">Dark colours on a light background scan best.</p>
 
                 <label class="form-label">Colour</label>

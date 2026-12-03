@@ -231,20 +231,6 @@
     $($(this).data('counter')).text(this.value.length + ' / ' + this.maxLength);
   });
 
-  /* Pricing: monthly / yearly toggle */
-  $(document).on('click', '.billing-toggle button', function () {
-    var cycle = $(this).data('cycle');
-    $('.billing-toggle button').removeClass('active').attr('aria-pressed', 'false');
-    $(this).addClass('active').attr('aria-pressed', 'true');
-    $('[data-price-monthly]').each(function () {
-      var $p = $(this);
-      if ($p.is('[data-free]')) return;
-      $p.find('.amt').text($p.data(cycle === 'yearly' ? 'price-yearly' : 'price-monthly'));
-      $p.find('.per').text(cycle === 'yearly' ? '/year' : '/month');
-      $p.closest('.price-card').find('.price-note').text($p.data(cycle === 'yearly' ? 'note-yearly' : 'note-monthly'));
-    });
-  });
-
   /* Panel: sidebar toggle (mobile) */
   $(document).on('click', '[data-sb-toggle]', function () { $('body').toggleClass('sb-open'); });
   $(document).on('keydown', function (e) { if (e.key === 'Escape') $('body').removeClass('sb-open'); });

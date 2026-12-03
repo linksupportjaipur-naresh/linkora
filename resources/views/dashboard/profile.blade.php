@@ -46,7 +46,7 @@
                 @csrf
 
                 <div class="p-card mb-3">
-                    <h3 class="section-title">Basics</h3>
+                    <h2 class="section-title">Basics</h2>
                     <p class="section-sub">Your photo, name and a short line about you.</p>
 
                     <div class="avatar-edit mb-4">
@@ -86,8 +86,13 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label" for="username">Username</label>
-                            <div class="input-group has-validation">
-                                <span class="input-group-text">{{ preg_replace('#/[^/]*$#', '', $user->publicUrl()) }}/</span>
+                            @php($urlPrefix = preg_replace('#/[^/]*$#', '', $user->publicUrl()) . '/')
+                            <div class="input-group has-validation username-group">
+                                {{-- Long addresses are shortened from the start ("…domain.com/") so the field never overflows --}}
+                                <span class="input-group-text username-prefix" title="{{ $urlPrefix }}">
+                                    <!-- <span dir="ltr">{{ $urlPrefix }}</span> -->
+                                     <span dir="ltr">linkora/</span>
+                                </span>
                                 <input type="text" class="form-control @error('username') is-invalid @enderror" id="username" name="username" value="{{ old('username', $user->username) }}"
                                        maxlength="30" required autocomplete="off" autocapitalize="none" spellcheck="false" data-username-input
                                        data-check-url="{{ route('dashboard.profile.username') }}" aria-describedby="username-status" data-rule="username">
@@ -112,7 +117,7 @@
                 </div>
 
                 <div class="p-card mb-3">
-                    <h3 class="section-title">Contact details <span class="text-muted fw-normal small">(optional)</span></h3>
+                    <h2 class="section-title">Contact details <span class="text-muted fw-normal small">(optional)</span></h2>
                     <p class="section-sub">Shown under your bio so people can reach you.</p>
                     <div class="row g-3">
                         @foreach ([
@@ -135,7 +140,7 @@
                 </div>
 
                 <div class="p-card">
-                    <h3 class="section-title">Social icons <span class="text-muted fw-normal small">(optional)</span></h3>
+                    <h2 class="section-title">Social icons <span class="text-muted fw-normal small">(optional)</span></h2>
                     <p class="section-sub">Add your profiles and they appear as icons on your page.</p>
                     <div class="row g-3">
                         @foreach (config('linkora_design.socials') as $key => [$icon, $label, $ph])

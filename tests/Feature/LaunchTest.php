@@ -381,7 +381,7 @@ class LaunchTest extends TestCase
         $this->assertSame(config('linkora_design.default_theme'), $free->profileRecord()->fresh()->theme);
     }
 
-    public function test_plan_changes_show_on_pricing_page(): void
+    public function test_admin_can_still_edit_plans(): void
     {
         $pro = Plan::where('key', 'pro')->firstOrFail();
         $this->actingAs($this->admin())->put("/admin/plans/{$pro->id}", [
@@ -390,10 +390,26 @@ class LaunchTest extends TestCase
         ])->assertRedirect('/admin/plans');
 
         $this->assertSame([['Unlimited links', true], ['All themes', true], ['Team seats', false]], $pro->fresh()->features);
-        $this->get('/pricing')->assertSee('₹199')->assertSee('Grow faster');
 
         $free = Plan::where('key', 'free')->first();
         $this->delete("/admin/plans/{$free->id}")->assertSessionHas('error');
+    }
+
+    public function test_pricing_is_removed_everywhere(): void
+    {
+        // Old links keep working: they land on the homepage
+        $this->get('/pricing')->assertRedirect('/')->assertStatus(301);
+
+        // No "Pricing" menu/footer link, no pricing section or plan cards on public pages
+        foreach (['/', '/features', '/about', '/contact', '/login'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringNotContainsString('/pricing', $html, "$url still links to /pricing");
+            $this->assertDoesNotMatchRegularExpression('/>\s*Pricing\s*</', $html, "$url still shows a Pricing link");
+        }
+        $this->get('/')->assertDontSee('Start free. Upgrade when you grow.')->assertSee('id="faq"', false);
+
+        // Dashboard settings no longer point to a pricing page
+        $this->actingAs($this->user('noprice'))->get('/dashboard/settings')->assertOk()->assertDontSee('See plans');
     }
 
     public function test_settings_close_registration_and_update_contact_details(): void

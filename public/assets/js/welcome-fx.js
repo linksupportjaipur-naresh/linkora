@@ -56,11 +56,16 @@
   function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
   function drawStars(t) {
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      ctx.globalAlpha = .25 + .45 * (.5 + .5 * Math.sin(t / 700 * s.s + s.p));
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    ctx.fillStyle = '#fff';
+    for (var lv = 0; lv < 4; lv++) {            // twinkle in 4 brightness levels
+      ctx.globalAlpha = .25 + .15 * lv;
+      ctx.beginPath();
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        if (Math.min(3, Math.floor((.5 + .5 * Math.sin(t / 700 * s.s + s.p)) * 4)) !== lv) continue;
+        ctx.moveTo(s.x + s.r, s.y); ctx.arc(s.x, s.y, s.r, 0, 6.283);
+      }
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -87,8 +92,10 @@
         ctx.strokeStyle = p.c; ctx.globalAlpha = a * .8; ctx.lineWidth = a * 3;
         ctx.beginPath(); ctx.moveTo(p.trail[j - 1][0], p.trail[j - 1][1]); ctx.lineTo(p.trail[j][0], p.trail[j][1]); ctx.stroke();
       }
-      ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.shadowColor = p.c; ctx.shadowBlur = 14;
-      ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.globalAlpha = .35; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(x, y, 7, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 1; ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
       if (p.t >= 1) { burst(target.x, target.y, p.c); taps.splice(i, 1); }
     }
 
@@ -110,7 +117,8 @@
     raf = requestAnimationFrame(frame);
   }
 
-  function start() { if (!raf && live && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
+  var ready = false;
+  function start() { if (ready && !raf && live && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
 
   // Pointer parallax (CSS reads --px / --py)
   if (!reduce && window.matchMedia('(hover: hover)').matches) {
@@ -123,7 +131,10 @@
   }
 
   measure();
-  if (reduce) { drawStars(0); card.classList.add('is-live'); return; }
+  drawStars(0);   // static starfield right away
+  if (reduce) { card.classList.add('is-live'); return; }
+  function go() { setTimeout(function () { ready = true; start(); }, 600); }
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 
   window.addEventListener('resize', function () { measure(); });
   document.addEventListener('visibilitychange', start);

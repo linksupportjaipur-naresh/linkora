@@ -2,7 +2,10 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="auth-page">
 <head>
     @include('partials.head')
-    <meta name="robots" content="noindex">
+    {{-- Sign-up and log-in pages may appear in search results; one-off pages (codes, password resets) stay hidden. --}}
+    @unless (request()->routeIs('login', 'register'))
+        <meta name="robots" content="noindex">
+    @endunless
     @stack('styles')
 </head>
 <body>
@@ -24,7 +27,7 @@
         {{-- Right: illustration (hidden on small screens) --}}
         <aside class="auth-visual" aria-hidden="true">
             {{-- A page can swap the default artwork for its own scene with @section('side_visual') --}}
-            <div class="auth-visual-inner @hasSection('side_visual') is-scene @endif">
+            <div class="auth-visual-inner @hasSection('side_visual') is-scene @endif @yield('side_visual_class')">
                 @hasSection('side_visual')
                     @yield('side_visual')
                 @else

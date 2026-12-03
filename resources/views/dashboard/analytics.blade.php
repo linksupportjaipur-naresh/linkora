@@ -1,6 +1,7 @@
 @extends('layouts.dashboard')
 
 @section('title', 'Analytics')
+@section('uses_charts', '1')
 @section('page_title', 'Analytics')
 
 @section('content')

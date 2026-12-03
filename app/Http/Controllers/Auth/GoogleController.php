@@ -29,6 +29,13 @@ class GoogleController extends Controller
         // otherwise the state check fails on the way back.
         $callbackOrigin = $this->origin(config('services.google.redirect'));
         if ($callbackOrigin && $callbackOrigin !== $request->getSchemeAndHttpHost()) {
+            // Google login is set up for this computer only (localhost) but the visitor came in
+            // through a public address (e.g. a tunnel link). Sending them to localhost would show
+            // "site can't be reached", so explain instead.
+            if ($this->isLocalOrigin($callbackOrigin) && ! $this->isLocalOrigin($request->getSchemeAndHttpHost())) {
+                return redirect()->route('login')->with('error', 'Google sign-in isn’t available on this link yet. Please continue with your email — we’ll send you a 6-digit code.');
+            }
+
             return redirect()->away($callbackOrigin . $request->getRequestUri());
         }
 
@@ -120,6 +127,14 @@ class GoogleController extends Controller
         return filled(config('services.google.client_id'))
             && filled(config('services.google.client_secret'))
             && filled(config('services.google.redirect'));
+    }
+
+    /** localhost / 127.0.0.1 / ::1 — addresses only this computer can open. */
+    private function isLocalOrigin(string $origin): bool
+    {
+        $host = strtolower((string) parse_url($origin, PHP_URL_HOST));
+
+        return in_array($host, ['localhost', '127.0.0.1', '::1', '[::1]'], true) || substr($host, -10) === '.localhost';
     }
 
     private function origin(?string $url): ?string

@@ -34,7 +34,7 @@
         </div>
         <div class="col-xl-4">
             <div class="p-card">
-                <h3 class="section-title mb-3">Sender</h3>
+                <h2 class="section-title mb-3">Sender</h2>
                 <dl class="mb-0 small">
                     <dt>Name</dt><dd>{{ $enquiry->name }}</dd>
                     <dt>Email</dt><dd><a href="mailto:{{ $enquiry->email }}">{{ $enquiry->email }}</a></dd>

@@ -16,6 +16,12 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// PHP 8.4+: hide a harmless vendor deprecation printed while config loads, before Laravel's error handler
+// is ready (Laravel resets error_reporting itself during bootstrap). Same guard as in ./artisan.
+if (PHP_VERSION_ID >= 80400) {
+    error_reporting(E_ALL & ~E_DEPRECATED);
+}
+
 $appDir = __DIR__ . '/../linkora';
 
 if (file_exists($maintenance = $appDir . '/storage/framework/maintenance.php')) {

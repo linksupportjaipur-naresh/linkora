@@ -10,7 +10,6 @@ class ContactController extends Controller
 {
     public const SUBJECTS = [
         'General question',
-        'Pricing & plans',
         'Technical support',
         'Partnership',
         'Feedback',

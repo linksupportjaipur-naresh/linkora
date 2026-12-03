@@ -6,8 +6,8 @@
 @section('content')
     <div class="page-head">
         <div>
-            <h2>Plans &amp; pricing</h2>
-            <p>These plans appear on the <a href="{{ route('pricing') }}" target="_blank" rel="noopener">pricing page</a>. Prices are in INR.</p>
+            <h2>Plans</h2>
+            <p>Plans you can assign to members from their user page. Prices are in INR.</p>
         </div>
         <a href="{{ route('admin.plans.create') }}" class="btn btn-primary"><i class="fa-solid fa-plus me-1"></i>New plan</a>
     </div>

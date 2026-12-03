@@ -2,40 +2,23 @@
 
 {{--
   Linkora homepage — premium SaaS landing page.
-  Styles: assets/css/home.css · Motion: assets/js/home.js (GSAP + ScrollTrigger, homepage only).
+  Styles: assets/css/home.css · Motion: hero intro in CSS; assets/js/home.js loads GSAP + ScrollTrigger after page load.
   Everything is readable without JavaScript; animations only enhance it and respect prefers-reduced-motion.
-  Live data: $facts (theme/font counts), $plans (pricing), $showcase (real themes).
+  Live data: $facts (theme/font counts), $showcase (real themes).
 --}}
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}?v={{ filemtime(public_path('assets/css/home.css')) }}">
 @if ($showcase->isNotEmpty())
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ $showcase->pluck('font_param')->unique()->map(fn ($f) => 'family=' . $f)->implode('&') }}&display=swap">
+@php($themeFontsUrl = 'https://fonts.googleapis.com/css2?' . $showcase->pluck('font_param')->unique()->map(fn ($f) => 'family=' . $f)->implode('&') . '&display=swap')
+{{-- Theme preview fonts are fetched by home.js only when the themes section comes near the screen. --}}
+<meta name="lk-theme-fonts" content="{{ $themeFontsUrl }}">
+<noscript><link rel="stylesheet" href="{{ $themeFontsUrl }}"></noscript>
 @endif
-{{-- Before first paint: hide the hero intro until GSAP plays it (auto-undone after 2.5s if scripts fail),
-     and show the short loader only on the first visit in this tab. --}}
-<script>
-  (function () {
-    var html = document.documentElement;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    html.classList.add('h-anim');
-    setTimeout(function () { html.classList.remove('h-anim'); }, 2500);
-    var seen = false; try { seen = sessionStorage.getItem('lk_home_seen') === '1'; } catch (e) {}
-    if (!seen) html.classList.add('h-loader-on');
-  })();
-</script>
 @endpush
 
 @section('content')
 <div class="h-page">
-
-    {{-- Loader (first visit per session only) --}}
-    <div class="h-loader" id="h-loader" aria-hidden="true">
-        <div class="h-loader-mark">
-            <img src="{{ asset('assets/img/logo-icon.png') }}" alt="" width="56" height="64">
-            <span class="h-loader-bar"><i></i></span>
-        </div>
-    </div>
 
     {{-- ============================== HERO ============================== --}}
     <section class="h-hero">
@@ -64,7 +47,7 @@
                         <span class="h-line"><span class="h-intro"><span class="h-gradient-text h-typed" data-words='["share.","sell.","create.","teach.","love."]'>share.</span><span class="h-caret" aria-hidden="true"></span></span></span>
                     </h1>
 
-                    <p class="h-lead h-intro">Put your socials, store, videos and payments on one beautiful page. Share it anywhere and see what people tap.</p>
+                    <p class="h-lead">Put your socials, store, videos and payments on one beautiful page. Share it anywhere and see what people tap.</p>
 
                     <form class="h-claim h-intro" action="{{ route('register') }}" method="GET">
                         <label for="claim-username">{{ config('linkora.domain') }}/</label>
@@ -397,38 +380,8 @@
         </div>
     </section>
 
-    {{-- ============================== PRICING (live plans) ============================== --}}
-    @if (count($plans))
-    <section class="h-section h-pricing">
-        <div class="container">
-            <div class="h-head text-center mx-auto" data-reveal>
-                <span class="h-eyebrow"><i class="fa-solid fa-tag"></i> Pricing</span>
-                <h2>Start free. Upgrade when you grow.</h2>
-                <p>Simple plans in Indian Rupees. Cancel any time.</p>
-            </div>
-            <div class="h-plans" data-stagger>
-                @foreach ($plans as $plan)
-                    <div class="h-plan {{ $plan['featured'] ? 'is-featured' : '' }}">
-                        @if ($plan['featured'])<span class="h-plan-badge"><i class="fa-solid fa-star"></i> Most popular</span>@endif
-                        <h3>{{ $plan['name'] }}</h3>
-                        <p class="h-plan-tag">{{ $plan['tagline'] }}</p>
-                        <div class="h-plan-price">₹{{ number_format($plan['monthly']) }}<small>/month</small></div>
-                        <ul>
-                            @foreach (collect($plan['features'])->filter(fn ($f) => $f[1])->take(4) as [$feature])
-                                <li><i class="fa-solid fa-check"></i>{{ $feature }}</li>
-                            @endforeach
-                        </ul>
-                        <a class="h-btn {{ $plan['featured'] ? 'h-btn-glow' : 'h-btn-ghost' }} w-100" href="{{ route('register') }}"><span>{{ $plan['cta'] }}</span></a>
-                    </div>
-                @endforeach
-            </div>
-            <p class="text-center mt-4" data-reveal><a class="h-link" href="{{ route('pricing') }}">Compare all plans <i class="fa-solid fa-arrow-right"></i></a></p>
-        </div>
-    </section>
-    @endif
-
     {{-- ============================== FAQ ============================== --}}
-    <section class="h-section pt-0">
+    <section class="h-section pt-0" id="faq">
         <div class="container h-faq-wrap">
             <div class="h-head text-center mx-auto" data-reveal>
                 <span class="h-eyebrow"><i class="fa-regular fa-circle-question"></i> FAQ</span>
@@ -465,7 +418,6 @@
                     <p>Be one of the first creators on Linkora. It’s free to start.</p>
                     <div class="h-cta-actions">
                         <a class="h-btn h-btn-white" href="{{ route('register') }}"><span>Create my page</span><i class="fa-solid fa-arrow-right"></i></a>
-                        <a class="h-btn h-btn-outline-light" href="{{ route('pricing') }}"><span>See pricing</span></a>
                     </div>
                 </div>
             </div>
@@ -475,7 +427,7 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="{{ asset('assets/js/home.js') }}?v={{ filemtime(public_path('assets/js/home.js')) }}" defer></script>
+{{-- GSAP (scroll effects only) is fetched by home.js after the page has loaded. --}}
+<script src="{{ asset('assets/js/home.js') }}?v={{ filemtime(public_path('assets/js/home.js')) }}" defer
+        data-gsap="{{ asset('assets/vendor/gsap-3.12.5.min.js') }} {{ asset('assets/vendor/ScrollTrigger-3.12.5.min.js') }}"></script>
 @endpush

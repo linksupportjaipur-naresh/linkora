@@ -8,8 +8,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/img/favicon-32.png') }}">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('assets/img/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}?v=6.5.2" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}?v=6.5.2"></noscript>
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #F8F6FF; color: #1B1233; font: 400 17px/1.6 "Instrument Sans", system-ui, sans-serif; text-align: center; }
@@ -27,7 +28,7 @@
 </head>
 <body>
     <main class="box">
-        <a class="logo" href="{{ url('/') }}" aria-label="{{ config('app.name', 'Linkora') }} home"><img src="{{ asset('assets/img/logo-icon.png') }}" alt="" style="width:auto;height:38px"><img src="{{ asset('assets/img/logo-wordmark.png') }}" alt="{{ config('app.name', 'Linkora') }}" style="width:auto;height:27px"></a>
+        <a class="logo" href="{{ url('/') }}" aria-label="{{ config('app.name', 'Linkora') }} home"><img src="{{ asset('assets/img/logo-icon.webp') }}?v=2" alt="" style="width:auto;height:38px"><img src="{{ asset('assets/img/logo-wordmark.webp') }}?v=2" alt="{{ config('app.name', 'Linkora') }}" style="width:auto;height:27px"></a>
         <div class="code">@yield('code')</div>
         <h1>@yield('heading')</h1>
         <p>@yield('message')</p>

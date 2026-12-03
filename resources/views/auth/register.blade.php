@@ -4,6 +4,18 @@
 @section('side_tag', 'Free forever')
 @section('side_title', 'Claim your link before someone else does.')
 @section('side_text', 'Set up a beautiful page in about two minutes. No card needed.')
+@section('side_visual_class', 'scene-top')
+
+@section('side_visual')
+    @include('auth.partials.scene-3d', ['variant' => 'register'])
+@endsection
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/auth-3d.css') }}?v={{ filemtime(public_path('assets/css/auth-3d.css')) }}">
+@endpush
+@push('scripts')
+    <script src="{{ asset('assets/js/auth-3d.js') }}?v={{ filemtime(public_path('assets/js/auth-3d.js')) }}" defer></script>
+@endpush
 
 @section('content')
     <div class="text-center">

@@ -1,6 +1,7 @@
 /*
- * Linkora homepage motion (GSAP + ScrollTrigger, loaded only on "/").
- * - Content is fully visible without JS; html.h-anim only hides the hero intro until it plays.
+ * Linkora homepage motion (loaded only on "/").
+ * - The hero intro is plain CSS (home.css); GSAP + ScrollTrigger are fetched after page load for scroll effects.
+ * - Content is fully visible without JS.
  * - Respects prefers-reduced-motion: no entrance/scroll/parallax/typing animation.
  */
 (function () {
@@ -9,15 +10,6 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var root = document.documentElement;
-
-  /* ---------- Loader: first visit in this tab only, never longer than ~0.9s ---------- */
-  function hideLoader() {
-    var l = document.getElementById('h-loader');
-    if (!l || !root.classList.contains('h-loader-on')) return;
-    l.classList.add('is-done');
-    setTimeout(function () { root.classList.remove('h-loader-on'); }, 500);
-    try { sessionStorage.setItem('lk_home_seen', '1'); } catch (e) {}
-  }
 
   /* ---------- Typing effect on the last hero word ---------- */
   function typing() {
@@ -196,30 +188,21 @@
     });
   }
 
-  /* ---------- Main: GSAP timelines ---------- */
+  /* ---------- Pause decorative CSS loops in sections that are off screen (saves CPU/battery) ---------- */
+  function pauseOffscreen() {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('h-off', !e.isIntersecting); });
+    }, { rootMargin: '200px 0px' });
+    document.querySelectorAll('.h-page > section').forEach(function (sec) { io.observe(sec); });
+  }
+
+  /* ---------- Scroll effects (GSAP). The hero intro itself is plain CSS (home.css). ---------- */
   function animate() {
     var gsap = window.gsap, ST = window.ScrollTrigger;
-    if (!gsap) { root.classList.remove('h-anim'); return; }   // CDN failed: show everything as-is
+    if (!gsap || reduce) return;
     if (ST) gsap.registerPlugin(ST);
-    // Follow real time: if the tab is in the background during load, the intro still finishes on time
-    // instead of crawling one tiny step per (throttled) frame.
     gsap.ticker.lagSmoothing(0);
-
-    if (reduce) { root.classList.remove('h-anim'); return; }
-
-    // Hero intro: text lines rise into place, then the stage pops in
-    var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    gsap.set('.h-intro, .h-intro-stage', { opacity: 1 });
-    root.classList.remove('h-anim');
-    tl.from('.h-pill-badge', { y: 20, opacity: 0, duration: .8 })
-      .from('.h-line > .h-intro', { yPercent: 110, duration: 1.1, stagger: .12 }, '-=.5')
-      .from('.h-lead', { y: 24, opacity: 0, duration: .9 }, '-=.7')
-      .from('.h-claim', { y: 24, opacity: 0, scale: .97, duration: .9 }, '-=.7')
-      .from('.h-trust li', { y: 12, opacity: 0, duration: .6, stagger: .08 }, '-=.6')
-      .from('.h-intro-stage', { opacity: 0, scale: .9, y: 40, duration: 1.3, ease: 'expo.out' }, .25)
-      .from('.h-float-icon', { scale: 0, opacity: 0, duration: .7, stagger: .07, ease: 'back.out(2)' }, .8)
-      .from('.h-glass-card', { y: 30, opacity: 0, duration: .9, stagger: .12 }, 1);
-
     if (!ST) return;
 
     // Section headings & single blocks: fade + slide up
@@ -256,17 +239,49 @@
     stageTilt(gsap);
   }
 
-  function start() {
-    hideLoader();
-    typing();
-    spotlight();
-    animate();
-    why(window.gsap, window.ScrollTrigger);
+  /* ---------- Theme preview fonts: load only when the themes section is about to be seen ---------- */
+  function lazyThemeFonts() {
+    var meta = document.querySelector('meta[name="lk-theme-fonts"]'), sec = document.querySelector('.h-themes');
+    if (!meta) return;
+    function load() {
+      if (!meta) return;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = meta.content;
+      document.head.appendChild(l); meta = null;
+    }
+    if (!sec || !('IntersectionObserver' in window)) return load();
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(sec);
   }
 
-  // This file is loaded with `defer` after the deferred GSAP scripts, so they have already run:
-  // start straight away (don't wait for images/fonts — that would delay the hero).
+  /* ---------- GSAP is only needed for scroll effects, so it is fetched after the page has loaded
+     (it never competes with the first paint). URLs come from data-gsap on this script tag. ---------- */
+  var me = document.currentScript;
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+  }
+  function loadMotion() {
+    var urls = ((me && me.getAttribute('data-gsap')) || '').split(' ').filter(Boolean);
+    var chain = Promise.resolve();
+    urls.forEach(function (u) { chain = chain.then(function () { return loadScript(u); }); });
+    chain.then(function () {
+      animate();
+      why(window.gsap, window.ScrollTrigger);
+    }, function () { why(null, null); });   // offline/blocked: everything stays visible, just without scroll effects
+  }
+
+  function start() {
+    lazyThemeFonts();
+    pauseOffscreen();
+    typing();
+    spotlight();
+    if (reduce) { why(null, null); return; }
+    if (document.readyState === 'complete') setTimeout(loadMotion, 0);
+    else window.addEventListener('load', function () { setTimeout(loadMotion, 0); });
+  }
+
   start();
-  // Safety net: never keep the loader up for long, even on slow connections.
-  setTimeout(hideLoader, 900);
 })();

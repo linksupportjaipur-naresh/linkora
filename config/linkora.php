@@ -103,17 +103,4 @@ return [
         ],
     ],
 
-    // Rows for the pricing comparison table: [label, free, pro, business]
-    // true = included, false = not included, string = shown as-is.
-    'comparison' => [
-        ['Links', 'Unlimited', 'Unlimited', 'Unlimited'],
-        ['Themes', '5 free', 'All premium', 'All premium'],
-        ['Analytics history', '7 days', '12 months', 'Unlimited'],
-        ['QR code', true, true, true],
-        ['Custom colours & fonts', false, true, true],
-        ['Remove Linkora branding', false, true, true],
-        ['Traffic sources & devices', false, true, true],
-        ['Export analytics (CSV)', false, false, true],
-        ['Priority support', false, false, true],
-    ],
 ];

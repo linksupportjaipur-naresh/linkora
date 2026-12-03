@@ -21,7 +21,6 @@
                         @foreach ([
                             'home' => 'Home',
                             'features' => 'Features',
-                            'pricing' => 'Pricing',
                             'about' => 'About',
                             'contact' => 'Contact',
                         ] as $route => $label)
@@ -65,23 +64,22 @@
                     </div>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2 offset-lg-1">
-                    <h5>Product</h5>
+                    <h2 class="lk-footer-title">Product</h2>
                     <ul>
                         <li><a href="{{ route('features') }}">Features</a></li>
-                        <li><a href="{{ route('pricing') }}">Pricing</a></li>
                         <li><a href="{{ route('register') }}">Create a page</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
-                    <h5>Company</h5>
+                    <h2 class="lk-footer-title">Company</h2>
                     <ul>
                         <li><a href="{{ route('about') }}">About us</a></li>
                         <li><a href="{{ route('contact') }}">Contact</a></li>
-                        <li><a href="{{ route('pricing') }}#faq">FAQ</a></li>
+                        <li><a href="{{ route('home') }}#faq">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="col-md-6 col-lg-3">
-                    <h5>Get in touch</h5>
+                    <h2 class="lk-footer-title">Get in touch</h2>
                     <ul>
                         <li><i class="fa-regular fa-envelope me-2"></i><a href="mailto:{{ config('linkora.support_email') }}">{{ config('linkora.support_email') }}</a></li>
                         <li><i class="fa-solid fa-location-dot me-2"></i>{{ config('linkora.address') }}</li>

@@ -20,11 +20,11 @@
                         @else
                             <span>{{ $user->initials() }}</span>
                         @endif
-                        <label for="set-avatar" class="set-photo-cam" title="Change photo" aria-label="Change photo"><i class="fa-solid fa-camera"></i></label>
+                        <label for="set-avatar" class="set-photo-cam" title="Change photo"><i class="fa-solid fa-camera" aria-hidden="true"></i><span class="visually-hidden">Change photo</span></label>
                         <span class="set-photo-busy" hidden><i class="fa-solid fa-spinner fa-spin"></i></span>
                     </div>
                     <div class="flex-fill">
-                        <h3 class="section-title mb-1">Profile photo</h3>
+                        <h2 class="section-title mb-1">Profile photo</h2>
                         <p class="section-sub mb-2">Shown on your public page and in your dashboard. JPG, PNG or WebP up to 10 MB — you can zoom, move and rotate it before saving.</p>
                         <div class="d-flex flex-wrap gap-2">
                             <label class="btn btn-sm btn-primary mb-0" for="set-avatar"><i class="fa-solid fa-upload me-1"></i>{{ $photoUrl ? 'Change photo' : 'Upload photo' }}</label>
@@ -50,8 +50,8 @@
         {{-- Account --}}
         <div class="col-12">
             <div class="p-card">
-                <h3 class="section-title">Account</h3>
-                <p class="section-sub">Your login details. Your public name and the rest of your page are on <a href="{{ route('dashboard.profile') }}">My Profile</a>.</p>
+                <h2 class="section-title">Account</h2>
+                <p class="section-sub">Your login details. Your public name and the rest of your page are on <a href="{{ route('dashboard.profile') }}" class="text-decoration-underline">My Profile</a>.</p>
                 <form method="POST" action="{{ route('dashboard.settings.account') }}" class="row g-3 align-items-end">
                     @csrf
                     <div class="col-md-8">
@@ -110,14 +110,13 @@
                         </div>
                     </div>
                 </div>
-                <a href="{{ route('pricing') }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">See plans</a>
             </div>
         </div>
 
         {{-- Password --}}
         <div class="col-12">
             <div class="p-card">
-                <h3 class="section-title">{{ $user->hasOwnPassword() ? 'Change password' : 'Set a password' }}</h3>
+                <h2 class="section-title">{{ $user->hasOwnPassword() ? 'Change password' : 'Set a password' }}</h2>
                 <p class="section-sub">
                     @if ($user->hasOwnPassword())
                         Enter your current password, then choose a new one (8+ characters with letters and numbers).
@@ -154,7 +153,7 @@
         <div class="col-12">
             <div class="p-card d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
-                    <h3 class="section-title">Log out</h3>
+                    <h2 class="section-title">Log out</h2>
                     <p class="section-sub mb-0">Sign out of {{ config('app.name') }} on this device.</p>
                 </div>
                 <form method="POST" action="{{ route('logout') }}">@csrf
@@ -167,7 +166,7 @@
         @unless ($user->isAdmin())
             <div class="col-12">
                 <div class="p-card" style="box-shadow: inset 0 0 0 1px #F5C2C7">
-                    <h3 class="section-title text-danger">Deactivate or delete</h3>
+                    <h2 class="section-title text-danger">Deactivate or delete</h2>
                     <p class="section-sub">
                         <strong>Deactivate</strong> takes your page offline and logs you out. Log in again any time to come back.<br>
                         <strong>Delete</strong> permanently removes your account, page, links and analytics. This can’t be undone.

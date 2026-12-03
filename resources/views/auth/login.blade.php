@@ -6,14 +6,14 @@
 @section('side_text', 'Log in to update your page, add new links and see what people tap.')
 
 @section('side_visual')
-    @include('auth.partials.network-visual')
+    @include('auth.partials.scene-3d', ['variant' => 'login'])
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/auth-visual.css') }}?v={{ filemtime(public_path('assets/css/auth-visual.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/auth-3d.css') }}?v={{ filemtime(public_path('assets/css/auth-3d.css')) }}">
 @endpush
 @push('scripts')
-    <script src="{{ asset('assets/js/auth-visual.js') }}?v={{ filemtime(public_path('assets/js/auth-visual.js')) }}" defer></script>
+    <script src="{{ asset('assets/js/auth-3d.js') }}?v={{ filemtime(public_path('assets/js/auth-3d.js')) }}" defer></script>
 @endpush
 
 @section('content')

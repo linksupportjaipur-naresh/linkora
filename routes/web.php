@@ -30,7 +30,8 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/features', [PageController::class, 'features'])->name('features');
-Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
+// The pricing page was removed; keep old links working by sending them home.
+Route::redirect('/pricing', '/', 301);
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');

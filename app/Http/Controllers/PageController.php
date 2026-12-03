@@ -8,7 +8,6 @@ class PageController extends Controller
     {
         return view('pages.home', [
             'facts'    => $this->productFacts(),
-            'plans'    => \App\Models\Plan::where('is_active', true)->orderBy('sort')->get()->map->toPricingArray()->values()->all(),
             'showcase' => $this->showcase(),
         ]);
     }
@@ -45,13 +44,6 @@ class PageController extends Controller
         $picks = $themes->count() >= 4 ? collect([$themes[1], $themes[2], $themes[3]]) : $themes->take(3);
 
         return view('pages.features', ['themePreviews' => $picks->values()]);
-    }
-
-    public function pricing()
-    {
-        $plans = \App\Models\Plan::where('is_active', true)->orderBy('sort')->get()->map->toPricingArray()->values()->all();
-
-        return view('pages.pricing', ['plans' => $plans]);
     }
 
     public function about()

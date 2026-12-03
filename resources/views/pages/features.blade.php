@@ -6,7 +6,7 @@
 @push('styles')
     {{-- Fonts used by the theme previews --}}
     @if ($themePreviews->isNotEmpty())
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ $themePreviews->pluck('font_param')->unique()->map(fn ($f) => 'family=' . $f)->implode('&') }}&display=swap">
+        <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?{{ $themePreviews->pluck('font_param')->unique()->map(fn ($f) => 'family=' . $f)->implode('&') }}&display=swap">
     @endif
 @endpush
 

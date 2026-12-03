@@ -4,7 +4,7 @@
 @section('page_title', $theme->exists ? 'Edit theme' : 'New theme')
 
 @push('styles')
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ collect(config('linkora_design.fonts'))->map(fn ($f) => 'family=' . $f[2])->implode('&') }}&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?{{ collect(config('linkora_design.fonts'))->map(fn ($f) => 'family=' . $f[2])->implode('&') }}&display=swap">
 <link rel="stylesheet" href="{{ asset('assets/css/profile-page.css') }}?v={{ filemtime(public_path('assets/css/profile-page.css')) }}">
 @endpush
 

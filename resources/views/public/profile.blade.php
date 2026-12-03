@@ -20,9 +20,11 @@
     <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="{{ $design['font_url'] }}">
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="{{ $design['font_url'] }}">
+    <noscript><link rel="stylesheet" href="{{ $design['font_url'] }}"></noscript>
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap">
+    <link rel="preload" as="style" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}?v=6.5.2" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}?v=6.5.2"></noscript>
     <link rel="stylesheet" href="{{ asset('assets/css/profile-page.css') }}?v={{ filemtime(public_path('assets/css/profile-page.css')) }}">
     <style>
         html, body { margin: 0; }
@@ -84,7 +86,7 @@
                 </div>
 
                 <div class="ls-link">
-                    <img src="{{ asset('assets/img/logo-icon.png') }}" alt="" width="22" height="22">
+                    <img src="{{ asset('assets/img/logo-icon.webp') }}?v=2" alt="" width="19" height="22">
                     <span class="ls-url" title="{{ $shareLink }}">{{ preg_replace('#^https?://#', '', $shareLink) }}</span>
                     <button type="button" class="ls-copy" id="share-copy" data-url="{{ $shareLink }}">Copy</button>
                 </div>
@@ -133,7 +135,7 @@
                 </div>
                 <div class="ls-qr-card">
                     <div class="ls-qr" id="share-qr" role="img" aria-label="QR code for {{ preg_replace('#^https?://#', '', $shareLink) }}"></div>
-                    <div class="ls-qr-name"><img src="{{ asset('assets/img/logo-icon.png') }}" alt="" width="18" height="18">{{ preg_replace('#^https?://#', '', $shareLink) }}</div>
+                    <div class="ls-qr-name"><img src="{{ asset('assets/img/logo-icon.webp') }}?v=2" alt="" width="16" height="18">{{ preg_replace('#^https?://#', '', $shareLink) }}</div>
                 </div>
                 <p class="ls-qr-hint">Point a phone camera at the code to open this page.</p>
                 <button type="button" class="ls-download" id="share-qr-dl"><i class="fa-solid fa-download"></i>Download PNG</button>

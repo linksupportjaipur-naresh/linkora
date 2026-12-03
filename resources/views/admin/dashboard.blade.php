@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Admin dashboard')
+@section('uses_charts', '1')
 @section('page_title', 'Dashboard')
 
 @php

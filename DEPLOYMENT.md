@@ -134,7 +134,9 @@ points at `public_html`. Without SSH, `bash deploy/build-package.sh` builds two
 upload-ready zips. If the host blocks symlinks, uploaded photos are served by the
 `/storage/{path}` route instead of `storage:link`.
 
-Note: Vercel cannot run this app (it serves `index.php` as a download).
+Free option: **[DEPLOY-INFINITYFREE.md](DEPLOY-INFINITYFREE.md)** (InfinityFree; whole app inside `htdocs`, built with `bash deploy/build-package.sh infinityfree`).
+
+Note: Vercel and GitHub Pages cannot run this app (no PHP/MySQL).
 
 ## Upgrade note
 

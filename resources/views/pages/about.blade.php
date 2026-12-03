@@ -66,10 +66,10 @@
                 </div>
                 <div class="col-lg-7 rv">
                     <div class="timeline">
-                        <div class="item"><h4>The idea</h4><p>Frustrated by “link in bio” limits, we set out to build one simple page for everything a creator shares.</p></div>
-                        <div class="item"><h4>Built in Jaipur</h4><p>Themes, background photos, QR codes and click analytics — all included from the very first version.</p></div>
-                        <div class="item"><h4>Launch — now</h4><p>Linkora is open for everyone. Your feedback shapes what we build next.</p></div>
-                        <div class="item"><h4>What’s next</h4><p>Payments, bookings and team accounts, so your link can do even more.</p></div>
+                        <div class="item"><h3>The idea</h3><p>Frustrated by “link in bio” limits, we set out to build one simple page for everything a creator shares.</p></div>
+                        <div class="item"><h3>Built in Jaipur</h3><p>Themes, background photos, QR codes and click analytics — all included from the very first version.</p></div>
+                        <div class="item"><h3>Launch — now</h3><p>Linkora is open for everyone. Your feedback shapes what we build next.</p></div>
+                        <div class="item"><h3>What’s next</h3><p>Payments, bookings and team accounts, so your link can do even more.</p></div>
                     </div>
                 </div>
             </div>

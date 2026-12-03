@@ -150,7 +150,7 @@ class CatalogController extends Controller
         }
         $plan->update($data);
 
-        return redirect()->route('admin.plans.index')->with('status', 'Plan “' . $plan->name . '” saved. The pricing page is updated.');
+        return redirect()->route('admin.plans.index')->with('status', 'Plan “' . $plan->name . '” saved.');
     }
 
     public function destroyPlan(Plan $plan)

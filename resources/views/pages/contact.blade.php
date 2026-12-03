@@ -19,19 +19,19 @@
                 <div class="col-lg-4 order-lg-2 rv">
                     <div class="contact-info">
                         <div class="ico"><i class="fa-regular fa-envelope"></i></div>
-                        <div><h4>Email us</h4><a href="mailto:{{ config('linkora.support_email') }}" class="text-break">{{ config('linkora.support_email') }}</a></div>
+                        <div><h2>Email us</h2><a href="mailto:{{ config('linkora.support_email') }}" class="text-break">{{ config('linkora.support_email') }}</a></div>
                     </div>
                     <div class="contact-info">
                         <div class="ico"><i class="fa-solid fa-phone"></i></div>
-                        <div><h4>Call us</h4><a href="tel:{{ preg_replace('/\s+/', '', config('linkora.support_phone')) }}">{{ config('linkora.support_phone') }}</a><p class="small">Mon–Sat, 10am–6pm IST</p></div>
+                        <div><h2>Call us</h2><a href="tel:{{ preg_replace('/\s+/', '', config('linkora.support_phone')) }}">{{ config('linkora.support_phone') }}</a><p class="small">Mon–Sat, 10am–6pm IST</p></div>
                     </div>
                     <div class="contact-info">
                         <div class="ico"><i class="fa-solid fa-location-dot"></i></div>
-                        <div><h4>Visit us</h4><p>{{ config('linkora.address') }}</p></div>
+                        <div><h2>Visit us</h2><p>{{ config('linkora.address') }}</p></div>
                     </div>
                     <div class="contact-info">
                         <div class="ico"><i class="fa-regular fa-circle-question"></i></div>
-                        <div><h4>Quick answers</h4><p>Check our <a href="{{ route('pricing') }}#faq" class="fw-semibold text-brand">FAQ</a> for common questions.</p></div>
+                        <div><h2>Quick answers</h2><p>Check our <a href="{{ route('home') }}#faq" class="fw-semibold text-brand">FAQ</a> for common questions.</p></div>
                     </div>
                 </div>
 
